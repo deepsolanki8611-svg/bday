@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffe5ec,#ffc2d1,#ffb3c6);
+    overflow-x:hidden;
+    color:#444;
+}
+
+/* Loading Screen */
+#loader{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#ffb3c6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:99999;
+}
+
+.loader-heart{
+    font-size:60px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.3);
+    }
+}
+
+/* Floating Hearts */
+.hearts-container{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    animation:floatUp linear forwards;
+    color:#ff5c8a;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    color:#ff4f81;
+    font-family:'Dancing Script',cursive;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    font-size:1.3rem;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#ff4f81;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    transition:.3s;
+    margin:5px;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* Sections */
+section{
+    padding:80px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.section-title{
+    font-size:3rem;
+    color:#ff4f81;
+    margin-bottom:20px;
+    font-family:'Dancing Script',cursive;
+}
+
+/* Countdown */
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    min-width:100px;
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.lightbox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:90%;
+}
+
+/* Timeline */
+.timeline{
+    margin-top:30px;
+}
+
+.timeline-item{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-left:5px solid #ff4f81;
+    border-radius:10px;
+}
+
+/* Love Calculator */
+.game-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+input{
+    width:45%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+#game-result{
+    margin-top:20px;
+    font-size:1.5rem;
+    color:#ff4f81;
+    font-weight:bold;
+}
+
+/* Letter */
+.letter{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:left;
+    line-height:1.9;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+/* Surprise */
+.popup{
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+    text-align:center;
+    z-index:99999;
+}
+
+/* Final */
+.final{
+    text-align:center;
+}
+
+.final h1{
+    font-size:4rem;
+    color:#ff4f81;
+    font-family:'Dancing Script',cursive;
+}
+
+.music-player{
+    margin-top:20px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.8rem;
+}
+
+input{
+    width:100%;
+    margin-bottom:10px;
+}
+
+.section-title{
+    font-size:2.2rem;
+}
+
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+    <div class="loader-heart">❤️</div>
+    <h2>Preparing Your Surprise...</h2>
+</div>
+
+<!-- Hearts -->
+<div class="hearts-container" id="hearts-container"></div>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+<source src="my music .mp3" type="audio/mpeg">
+</audio>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <img id="lightbox-img">
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <h2>❤️ Surprise ❤️</h2>
+    <p>"This little surprise website is just a small reminder of how special you are to me. I hope your birthday is filled with as much joy as you bring into my life every single day. ❤️ Happy Birthday! My Love"</p>
+    <br>
+    <button class="btn" onclick="closePopup()">Aww 🥰</button>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+
+<h1 id="typewriter"></h1>
+
+<p class="subtitle">
+Today is all about celebrating the most beautiful person in my life ❤️
+</p>
+
+<div class="music-player">
+<button class="btn" onclick="toggleMusic()">
+🎵 Play Music
+</button>
+</div>
+
+<br>
+
+<button class="btn" onclick="showPopup()">
+🎁 Secret Surprise
+</button>
+
+</section>
+
+<!-- Countdown -->
+<section>
+
+<h2 class="section-title">Birthday Countdown</h2>
+
+<div class="countdown">
+
+<div class="box">
+<h1 id="days">0</h1>
+<p>Days</p>
+</div>
+
+<div class="box">
+<h1 id="hours">0</h1>
+<p>Hours</p>
+</div>
+
+<div class="box">
+<h1 id="minutes">0</h1>
+<p>Minutes</p>
+</div>
+
+<div class="box">
+<h1 id="seconds">0</h1>
+<p>Seconds</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Memories -->
+<section>
+
+<h2 class="section-title">
+Our Beautiful Memories
+</h2>
+
+<div class="gallery">
+
+<img src="photo1.jpg.jpeg" onclick="openImage(this.src)">
+<img src="photo2.jpg.jpeg" onclick="openImage(this.src)">
+<img src="photo3.jpg.jpeg" onclick="openImage(this.src)">
+<img src="photo4.jpg.jpeg" onclick="openImage(this.src)">
+
+</div>
+
+</section>
+
+<!-- Timeline -->
+<section>
+
+<h2 class="section-title">
+Our Journey
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+❤️ First Conversation
+</div>
+
+<div class="timeline-item">
+🌹 First Date
+</div>
+
+<div class="timeline-item">
+✨ First Adventure Together
+</div>
+
+<div class="timeline-item">
+💍 Countless Beautiful Memories
+</div>
+
+</div>
+
+</section>
+
+<!-- Love Calculator -->
+<section>
+
+<h2 class="section-title">
+Love Calculator
+</h2>
+
+<div class="game-box">
+
+<input id="name1" value="Your Name">
+
+<input id="name2" placeholder="Her Name">
+
+<br><br>
+
+<button class="btn" onclick="calculateLove()">
+Calculate ❤️
+</button>
+
+<div id="game-result"></div>
+
+</div>
+
+</section>
+
+<!-- Letter -->
+<section>
+
+<div class="letter">
+
+<h2 class="section-title">
+To My Love
+</h2>
+
+<p>
+My love,
+</p>
+
+<br>
+
+<p>
+Every day with you feels like a beautiful dream.
+Thank you for your smile, your kindness,
+your support and for making my life brighter.
+</p>
+
+<br>
+
+<p>
+I hope this birthday brings you happiness,
+success and all the love you deserve.
+</p>
+
+<br>
+
+<p>
+No matter where life takes us,
+I promise to always cherish every moment
+we spend together.
+</p>
+
+<br>
+
+<p>
+Happy Birthday ❤️
+</p>
+
+<br>
+
+<p>
+Forever Yours Deep Solanki ,
+<br>
+❤️
+</p>
+
+</div>
+
+</section>
+
+<!-- Final Surprise -->
+<section class="final">
+
+<h2 class="section-title">
+One Last Thing...
+</h2>
+
+<h1>
+❤️ I LOVE YOU ❤️
+</h1>
+
+<br>
+
+<p>
+Today. Tomorrow. Forever.
+</p>
+
+</section>
+
+<script>
+
+/* Loader */
+window.onload=function(){
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},3000);
+}
+
+/* Typewriter */
+const text="Happy Birthday My Love ❤️";
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typewriter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,100);
+}
+}
+typeWriter();
+
+/* Hearts */
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.getElementById("hearts-container").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+}
+
+setInterval(createHeart,250);
+
+/* Music */
+const music=document.getElementById("bgMusic");
+
+function toggleMusic(){
+
+if(music.paused){
+music.play();
+}
+else{
+music.pause();
+}
+}
+
+/* Birthday Countdown - 8 June 2026 */
+
+const targetDate = new Date("June 8, 2026 00:00:00").getTime();
+
+const countdown = setInterval(() => {
+
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+
+        clearInterval(countdown);
+
+        document.querySelector(".countdown").innerHTML = `
+            <h1 style="color:#ff4f81;font-family:'Dancing Script',cursive;">
+                🎂 Happy Birthday My Love ❤️
+            </h1>
+        `;
+
+        return;
+    }
+
+    document.getElementById("days").innerText =
+        Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").innerText =
+        Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+    document.getElementById("minutes").innerText =
+        Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("seconds").innerText =
+        Math.floor((diff % (1000 * 60)) / 1000);
+
+}, 1000);
+
+/* Love Calculator */
+
+function calculateLove(){
+
+let her=document.getElementById("name2").value;
+
+if(her==""){
+document.getElementById("game-result").innerHTML=
+"Enter her name ❤️";
+return;
+}
+
+document.getElementById("game-result").innerHTML=
+"💖 Compatibility: 100%<br>Made For Each Other Forever ❤️";
+
+setTimeout(()=>{
+alert("❤️ Destiny Confirmed ❤️");
+},1000);
+
+}
+
+/* Popup */
+
+function showPopup(){
+document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* Gallery */
+
+function openImage(src){
+
+document.getElementById("lightbox").style.display="flex";
+
+document.getElementById("lightbox-img").src=src;
+}
+
+document.getElementById("lightbox").onclick=function(){
+this.style.display="none";
+}
+
+</script>
+
+</body>
+</html>
